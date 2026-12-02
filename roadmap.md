@@ -1,5 +1,13 @@
 # Roadmap
 
+## Clinic reminders through Nabrah
+- [x] Create and submit the Arabic utility template `sawti_appointment_reminder`; currently PENDING review.
+- [x] Verify documented provider message/template sending contract.
+- [x] Route reminders and confirmations through the company's connected provider; retain accurate failure and queued logs.
+- [x] Add conditional recovery of legacy reminder authentication failures; accepted or ambiguous sends cannot be replayed.
+- [x] Test provider routing, template approval gating and company isolation; live preflight correctly blocked the pending template without sending.
+- [ ] Verify real patient delivery — blocked on WhatsApp template approval and publishing the changes.
+
 ## Payment monitoring review
 - [x] Verify Moyasar authentication rejection: authenticated admin connection test reproduced HTTP 401 Invalid authorization credentials.
 - [ ] Replace the rejected Moyasar credential — blocked on the administrator supplying a valid key through Payments settings.

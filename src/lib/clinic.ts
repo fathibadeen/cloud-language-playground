@@ -50,6 +50,14 @@ export function isEmergency(text: string): boolean {
 
 export type ReminderKind = "24h" | "2h" | "followup" | "noshow";
 
+/** Older jobs stamped authentication failures as sent; only a proven failed attempt may be recovered. */
+export function recoverLegacyReminder(claimedAt: string | null, failure: {
+  error?: string; failedAt: string; providerId?: unknown;
+}) {
+  return !!claimedAt && failure.error === "Authentication Error" && !failure.providerId &&
+    new Date(failure.failedAt).getTime() >= new Date(claimedAt).getTime();
+}
+
 type ApptLike = {
   start_time: string;
   status: string;

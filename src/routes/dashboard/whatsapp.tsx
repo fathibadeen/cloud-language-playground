@@ -363,7 +363,7 @@ function WhatsappPage() {
                     </div>
                     <div className="flex items-center gap-2">
                       <Badge variant={st === "sent" ? "default" : st === "failed" ? "destructive" : "secondary"}>
-                        {st === "sent" ? "أُرسل" : st === "failed" ? "فشل" : "لم يُرسل"}
+                        {st === "sent" ? "أُرسل" : st === "queued" ? "بانتظار تأكيد الإرسال" : st === "failed" ? "فشل" : "لم يُرسل"}
                       </Badge>
                       <span className="text-xs text-muted-foreground">{fmt(r.created_at)}</span>
                     </div>

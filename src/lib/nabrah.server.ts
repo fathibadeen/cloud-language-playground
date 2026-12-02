@@ -318,6 +318,20 @@ export function startWhatsappConversation(inboxId: string, body: { contact_id?: 
   return call<unknown>(`/omni_v2/whatsapp?inbox_id=${encodeURIComponent(inboxId)}`, { method: "POST", body });
 }
 
+/** https://www.nabrah.ai/en/docs/api-reference/conversations/send-a-message */
+export function sendWhatsappMessage(conversationId: number, body: {
+  content: string;
+  template_params?: { name: string; language: string; processed_params: Record<string, string> };
+}) {
+  return call<{ id?: number; status?: string }>(`/omni_v2/conversation/conversation/${conversationId}/messages`, {
+    method: "POST", body: { ...body, message_type: "outgoing", private: false, content_type: "text", content_attributes: {} },
+  });
+}
+
+export function getWhatsappMessages(conversationId: number) {
+  return call<{ payload?: { id: number; status?: string }[] }>(`/omni_v2/conversation/conversation/${conversationId}/messages`);
+}
+
 export function filterWhatsappConversations(inboxId: string, page = 1, filters: unknown[] = []) {
   return call<unknown>(
     `/omni_v2/whatsapp/filter?page=${page}&inbox_id=${encodeURIComponent(inboxId)}`,
